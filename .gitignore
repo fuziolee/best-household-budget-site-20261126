@@ -1,0 +1,10 @@
+node_modules/
+out/
+transcripts.tar.gz
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store

@@ -1,0 +1,153 @@
+/* Dompet Keluarga — design tokens (sekali, dipakai di semua tempat)
+   paper #FBFAF7 · ink #1C2B23 · hijau pemasukan/tabungan #1E7A4C · merah bata pengeluaran #B23A2A
+   amber peringatan #B97F16 · slate #466B7A · garis #E3E0D8 · muted #5C665E
+   Skala tipe: hero 28 · judul halaman 24 · judul seksi 18 · tubuh 15 · kecil 13. Ritme spacing 8px. */
+:root {
+  --paper: #FBFAF7;
+  --surface: #FFFFFF;
+  --ink: #1C2B23;
+  --muted: #5C665E;
+  --line: #E3E0D8;
+  --green: #1E7A4C;
+  --green-dark: #155C39;
+  --green-soft: #E4F1E9;
+  --red: #B23A2A;
+  --red-soft: #F8E9E5;
+  --amber: #B97F16;
+  --amber-soft: #F7EEDC;
+  --slate: #466B7A;
+  --slate-soft: #E7EEF1;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green-dark); }
+a:hover { color: var(--green); }
+
+/* Header */
+.site-head { background: var(--surface); border-bottom: 2px solid var(--ink); }
+.head-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { display: block; line-height: 0; }
+.brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-name-accent { color: var(--green); }
+.brand-tag { font-size: 12px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 10px; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.main-nav a {
+  text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px;
+  padding: 8px 12px; border-radius: 6px; min-height: 36px; display: inline-flex; align-items: center;
+}
+.main-nav a:hover { background: var(--green-soft); }
+.main-nav a.active { background: var(--ink); color: #fff; }
+
+/* Layout umum */
+#app { padding: 28px 20px 40px; }
+.page-head { margin-bottom: 20px; }
+.page-head h1 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+.page-head p { margin: 0; color: var(--muted); max-width: 68ch; }
+h2 { font-size: 18px; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.card h2 { margin-bottom: 4px; }
+.lede { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+
+/* Angka */
+.big { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.num { font-variant-numeric: tabular-nums; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.label { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.sub { font-size: 13px; color: var(--muted); }
+
+/* Tabel */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.num, th.num { text-align: right; }
+tbody tr:last-child td { border-bottom: 0; }
+.bar-cell { min-width: 120px; }
+.mini-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.mini-bar > span { display: block; height: 100%; background: var(--green); }
+.mini-bar.over > span { background: var(--red); }
+
+/* Form */
+form .field { margin-bottom: 12px; }
+label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+input[type="number"], input[type="text"], input[type="date"], select {
+  width: 100%; padding: 9px 10px; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+}
+input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+button, .btn {
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; border-radius: 6px;
+  padding: 10px 16px; min-height: 40px; border: 1px solid var(--ink); background: var(--ink); color: #fff;
+}
+button:hover, .btn:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+.btn-danger { background: var(--surface); color: var(--red); border-color: var(--red); }
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-small { padding: 6px 10px; min-height: 32px; font-size: 13px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+/* Progress tabungan */
+.goal { margin-bottom: 18px; }
+.goal:last-child { margin-bottom: 0; }
+.goal-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.goal-top strong { font-size: 15px; }
+.progress { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 8px 0 6px; }
+.progress > span { display: block; height: 100%; background: var(--green); }
+.progress.low > span { background: var(--amber); }
+.goal-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+
+/* Donat + legenda */
+.chart-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.chart-wrap canvas { flex: 0 0 auto; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 14px; flex: 1 1 220px; }
+.legend li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.legend li:last-child { border-bottom: 0; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: 0 0 12px; transform: translateY(1px); }
+.legend .amt { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.legend .pct { color: var(--muted); font-size: 13px; white-space: nowrap; }
+canvas.chart { max-width: 100%; height: auto; display: block; }
+
+/* Tips */
+.tip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tip-list li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.tip-list .save { color: var(--green); font-weight: 700; }
+.tip-cat { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate); }
+
+/* Pita verdict */
+.verdict { border-left: 4px solid var(--green); background: var(--green-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+.verdict.over { border-left-color: var(--red); background: var(--red-soft); }
+.verdict.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.verdict strong { display: block; margin-bottom: 2px; }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--muted); font-size: 13px; }
+.site-foot p { margin: 0 0 8px; }
+.foot-nav a { color: var(--muted); }
+
+/* Responsif */
+@media (max-width: 860px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .brand-tag { display: none; }
+}
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .main-nav a { padding: 8px 9px; }
+  .big { font-size: 24px; }
+  #app { padding-top: 20px; }
+}
